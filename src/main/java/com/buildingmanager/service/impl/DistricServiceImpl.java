@@ -26,9 +26,27 @@ public class DistricServiceImpl implements DistrictService {
     @Override
     public DistrictDTO save(DistrictDTO dto) {
         DistrictEntity entity = new DistrictEntity();
-        entity.setNameDistrict(entity.getNameDistrict());
+        entity.setNameDistrict(dto.getNameDistrict());
         entity = districtRepository.save(entity);
         dto.setIdDistrict(entity.getIdDistrict());
         return dto;
+    }
+    @Override
+    public DistrictDTO updateDistric(int id,DistrictDTO dto){
+        DistrictEntity existing = districtRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("Không tìm thấy quận có id là " + id));
+        existing.setNameDistrict(dto.getNameDistrict());
+        existing = districtRepository.save(existing);
+
+        DistrictDTO dtoUpdate = new DistrictDTO;
+        dtoUpdate.setNameDistrict(existing.getNameDistrict());
+        return dtoUpdate;
+    }
+    @Override
+    public void deleteById(int id) {
+        if (districtRepository.existsById(id)) {
+            throw new RuntimeException("Không tìm quận có id là " + id + "Để xóa")
+        }
+        districtRepository.deleteById(id);
     }
 }
